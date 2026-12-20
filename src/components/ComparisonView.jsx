@@ -1,6 +1,16 @@
 import { useState } from "react";
 
-export default function ComparisonView({ original, enhanced, isLoading }) {
+export default function ComparisonView({
+  alternateEnhanced,
+  alternateLabel,
+  isAlternateLoading,
+  isProfileCompareEnabled,
+  enhanced,
+  isLoading,
+  onEnableProfileCompare,
+  original,
+  primaryLabel,
+}) {
   const [viewMode, setViewMode] = useState("slider");
   const [split, setSplit] = useState(50);
   const [zoom, setZoom] = useState(1);
@@ -58,6 +68,16 @@ export default function ComparisonView({ original, enhanced, isLoading }) {
             >
               Side by side
             </button>
+            <button
+              aria-pressed={viewMode === "profiles"}
+              onClick={() => {
+                setViewMode("profiles");
+                onEnableProfileCompare();
+              }}
+              type="button"
+            >
+              Profile A/B
+            </button>
           </div>
           <div aria-label="Image zoom" className="zoom-control" role="group">
             <button
@@ -81,8 +101,10 @@ export default function ComparisonView({ original, enhanced, isLoading }) {
           <button
             aria-pressed={showEnhanced}
             className="enhancement-toggle"
+            disabled={viewMode === "profiles"}
             onClick={() => setShowEnhanced((current) => !current)}
             type="button"
+            title={viewMode === "profiles" ? "The profile comparison already shows enhanced outputs" : undefined}
           >
             {showEnhanced ? "Hide enhanced" : "Show enhanced"}
           </button>
@@ -102,6 +124,28 @@ export default function ComparisonView({ original, enhanced, isLoading }) {
             </figure>
           )}
         </div>
+      ) : viewMode === "profiles" ? (
+        isAlternateLoading ? (
+          <div className="processing-state" aria-live="polite">
+            <span className="spinner" />
+            <span>Processing profile B…</span>
+          </div>
+        ) : isProfileCompareEnabled && alternateEnhanced ? (
+          <div className="profile-comparison">
+            <figure>
+              <img alt={`Enhanced with ${primaryLabel}`} src={enhanced} style={{ transform: `scale(${zoom})` }} />
+              <figcaption><span>PROFILE A</span>{primaryLabel}</figcaption>
+            </figure>
+            <figure>
+              <img alt={`Enhanced with ${alternateLabel}`} src={alternateEnhanced} style={{ transform: `scale(${zoom})` }} />
+              <figcaption><span>PROFILE B</span>{alternateLabel}</figcaption>
+            </figure>
+          </div>
+        ) : (
+          <div className="processing-state">
+            Select “Compare profiles” in Technique notes to start an A/B test.
+          </div>
+        )
       ) : (
         <>
           <div className="slider-stage">

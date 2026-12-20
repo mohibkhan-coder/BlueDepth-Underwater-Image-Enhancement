@@ -43,13 +43,6 @@ export default function ImageViewer({
             </option>
           ))}
         </select>
-        <label
-          aria-disabled={isSampleLoading}
-          className="upload-button"
-          htmlFor="image-upload"
-        >
-          <span aria-hidden="true">＋</span> Add images
-        </label>
         <input
           accept="image/jpeg,image/png,image/webp,image/avif"
           className="visually-hidden"
@@ -59,6 +52,13 @@ export default function ImageViewer({
           disabled={isSampleLoading}
           type="file"
         />
+        <label
+          aria-disabled={isSampleLoading}
+          className="upload-button"
+          htmlFor="image-upload"
+        >
+          <span aria-hidden="true">＋</span> Add images
+        </label>
       </div>
       <div className="library-footer">
         <span>{images.length} {images.length === 1 ? "image" : "images"} loaded</span>

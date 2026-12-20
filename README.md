@@ -17,7 +17,9 @@ Open the local URL printed by Vite. To create a production build, run `npm run b
 2. Select **Add images** and choose one or more image files from that dataset.
 3. Use the image selector to choose a frame.
 4. Choose an enhancement profile in **Technique notes**.
-5. Compare using the draggable before/after slider or side-by-side view, zoom into details, and toggle the enhanced result. Download the enhanced image when ready.
+5. Compare using the draggable before/after slider or side-by-side view, zoom into details, and toggle the enhanced result.
+6. Use **Profile A/B** to compare enhancement methods on the same image, and export a JSON lab report with measurements and technique details.
+7. Download the enhanced image when ready.
 
 The image processor works at the uploaded image's native dimensions. Very large images may take longer because processing happens on the device.
 

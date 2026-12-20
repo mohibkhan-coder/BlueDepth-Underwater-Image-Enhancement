@@ -28,9 +28,14 @@ function describeChanges(metrics) {
 }
 
 export default function TechniqueInfo({
+  compareProfile,
   dataset,
+  isProfileCompareEnabled,
   profile,
   metrics,
+  onCompareProfileChange,
+  onExportReport,
+  onToggleProfileCompare,
   recordedObservation,
   outputSrc,
   fileName,
@@ -55,6 +60,37 @@ export default function TechniqueInfo({
           <option key={item.id} value={item.id}>{item.name}</option>
         ))}
       </select>
+
+      <div className="lab-actions">
+        <div>
+          <h3>Profile A/B test</h3>
+          <p>Compare two enhancement approaches on the same image.</p>
+        </div>
+        <button
+          aria-pressed={isProfileCompareEnabled}
+          className="secondary-button"
+          onClick={onToggleProfileCompare}
+          type="button"
+        >
+          {isProfileCompareEnabled ? "Stop comparison" : "Compare profiles"}
+        </button>
+        {isProfileCompareEnabled && (
+          <label className="field-label compare-profile-field" htmlFor="compare-profile-select">
+            Profile B
+            <select
+              id="compare-profile-select"
+              onChange={(event) => onCompareProfileChange(event.target.value)}
+              value={compareProfile.id}
+            >
+              {dataset.profiles
+                .filter((item) => item.id !== profile.id)
+                .map((item) => (
+                  <option key={item.id} value={item.id}>{item.name}</option>
+                ))}
+            </select>
+          </label>
+        )}
+      </div>
 
       <div className="note-block">
         <h3>What it does</h3>
@@ -107,6 +143,11 @@ export default function TechniqueInfo({
         >
           Download enhanced image <span aria-hidden="true">↓</span>
         </a>
+      )}
+      {metrics && (
+        <button className="export-button" onClick={onExportReport} type="button">
+          Export image report <span aria-hidden="true">↗</span>
+        </button>
       )}
     </section>
   );
