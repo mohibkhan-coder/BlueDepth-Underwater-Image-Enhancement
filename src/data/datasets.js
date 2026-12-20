@@ -55,63 +55,8 @@ export const datasets = [
     ],
   },
   {
-    id: "ruod",
-    number: "02",
-    name: "RUOD",
-    fullName: "Real-world Underwater Object Detection Dataset",
-    description:
-      "A real-world benchmark for underwater object detection, introduced to study dataset challenges and detection performance.",
-    source: "https://github.com/dlut-dimt/RUOD",
-    knownProblems: ["Haze", "Uneven illumination", "Low contrast"],
-    defaultProfile: "visibility",
-    profiles: [
-      {
-        id: "visibility",
-        name: "Luminance stretch + gamma correction",
-        shortName: "Visibility",
-        description:
-          "Stretches luminance percentiles and lifts darker tones with gamma correction while retaining the original chroma.",
-        reason:
-          "A practical first choice for a hazy-looking, low-contrast or underexposed frame. It changes tonal visibility without assuming the scene should be neutral gray.",
-        whiteBalance: false,
-        stretch: true,
-        gamma: 1.16,
-        saturation: 1,
-        sharpen: false,
-      },
-      {
-        id: "color",
-        name: "Gray-world color correction + luminance stretch",
-        shortName: "Color correction",
-        description:
-          "Balances channel averages and expands the image's luminance range.",
-        reason:
-          "Select when the frame has a strong color cast as well as a compressed tonal range.",
-        whiteBalance: true,
-        stretch: true,
-        gamma: 1,
-        saturation: 1,
-        sharpen: false,
-      },
-      {
-        id: "detail",
-        name: "Gamma lift + subtle detail sharpening",
-        shortName: "Brightness & detail",
-        description:
-          "Brightens midtones, then applies a low-strength sharpening pass to local edges.",
-        reason:
-          "Useful when the image is dark and slightly soft, but it does not remove haze or noise.",
-        whiteBalance: false,
-        stretch: false,
-        gamma: 1.18,
-        saturation: 1,
-        sharpen: true,
-      },
-    ],
-  },
-  {
     id: "udd",
-    number: "03",
+    number: "02",
     name: "UDD",
     fullName: "Underwater Open-sea Farm Dataset",
     description:

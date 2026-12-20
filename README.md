@@ -1,6 +1,6 @@
 # BlueDepth — Underwater Image Enhancement
 
-A React application for inspecting underwater images from UODD, RUOD and UDD. It applies browser-side image enhancement, presents original/enhanced comparisons, reports simple image measurements, and downloads the enhanced image. 
+A React application for inspecting underwater images from UODD and UDD. It applies browser-side image enhancement, presents original/enhanced comparisons, reports simple image measurements, and downloads the enhanced image.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ Open the local URL printed by Vite. To create a production build, run `npm run b
 
 ## Use the application
 
-1. Select UODD, RUOD or UDD.
+1. Select UODD or UDD.
 2. Select **Add images** and choose one or more image files from that dataset.
 3. Use the image selector to choose a frame.
 4. Choose an enhancement profile in **Technique notes**.
@@ -25,12 +25,11 @@ The image processor works at the uploaded image's native dimensions. Very large 
 
 ## Datasets and analysis
 
-The dataset cards refer to the projects linked in the assignment:
+The dataset cards refer to the UODD and UDD projects:
 
 | Dataset | Description | Relevant visual concerns to inspect |
 | --- | --- | --- |
 | UODD — Underwater Object Detection Dataset | Underwater species-detection images with MS COCO-format object annotations. | Color cast, compressed contrast, backscatter and object visibility. |
-| RUOD — Real-world Underwater Object Detection Dataset | Real-world benchmark for underwater object detection and associated dataset challenges. | Haze/veiling light, uneven illumination, low contrast and color attenuation. |
 | UDD — Underwater Open-sea Farm Dataset | Open-sea-farm object dataset with 2,227 images across sea cucumber, sea urchin and scallop classes. | Color cast, dim regions, and the visibility of small organism details. |
 
 These are inspection prompts, not claims that every image in a dataset has each problem. Review the selected images and report the problems actually visible before deciding which profile is appropriate.
@@ -39,7 +38,7 @@ The image library displays the selected dataset's concerns as prompts while you 
 
 ## Bundled sample images
 
-`public/data/manifest.json` registers four UODD and four UDD original/enhanced sample pairs, their source links, profiles, and visual observations. The RUOD manifest list is currently empty because its GitHub repository points to a separate large archive rather than individual image files. Add authorized originals and generated enhanced counterparts under `public/images/<dataset>/`, then register each pair in the manifest.
+`public/data/manifest.json` registers four UODD and four UDD original/enhanced sample pairs, their source links, profiles, and visual observations. Add authorized originals and generated enhanced counterparts under `public/images/<dataset>/`, then register each pair in the manifest.
 
 ### Enhancement profiles
 
@@ -62,10 +61,9 @@ The technique selector offers different combinations for each dataset as startin
 
 ## Report and demonstration checklist
 
-Use the accompanying `REPORT.md` as the report draft. It now includes measured UODD and UDD sample outcomes. RUOD still needs sample pairs, and final application screenshots should be captured after that dataset is added.
+Use the accompanying `REPORT.md` as the report draft. It includes measured UODD and UDD sample outcomes.
 
 ## References
 
 - [UODD repository](https://github.com/LehiChiang/Underwater-object-detection-dataset)
-- [RUOD repository](https://github.com/dlut-dimt/RUOD)
 - [UDD Official repository and dataset description](https://github.com/chongweiliu/UDD_Official)

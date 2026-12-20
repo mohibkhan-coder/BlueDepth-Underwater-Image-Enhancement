@@ -2,14 +2,13 @@
 
 ## 1. Introduction
 
-Underwater light is attenuated and scattered as it travels through water. The resulting images can show color casts, reduced contrast, haze, uneven illumination, noise and loss of fine detail. This project provides an interactive React application for examining images from UODD, RUOD and UDD, choosing an enhancement profile, and comparing the input with its processed output.
+Underwater light is attenuated and scattered as it travels through water. The resulting images can show color casts, reduced contrast, haze, uneven illumination, noise and loss of fine detail. This project provides an interactive React application for examining images from UODD and UDD, choosing an enhancement profile, and comparing the input with its processed output.
 
 The implemented methods are image enhancement: they modify appearance to improve visibility. They do not estimate the original scene radiance or reconstruct details that were never recorded, so they should not be described as physical restoration.
 
 ## 2. Dataset descriptions
 
 - **UODD:** The public repository describes an underwater object-detection dataset with MS COCO-format annotations.
-- **RUOD (Real-world Underwater Object Detection Dataset):** The project repository links to the RUOD dataset and cites *Rethinking general underwater object detection: Datasets, challenges, and solutions*.
 - **UDD:** The UDD Official project describes 2,227 real open-sea-farm images in three categories: sea cucumber, sea urchin and scallop. Its README also describes separate augmented and pre-training datasets.
 
 Dataset images are distributed from their respective project links, rather than included in this source project. Load the images you use in the application and cite the source/version in the final submission.
@@ -21,7 +20,6 @@ Underwater datasets may contain color-channel attenuation, haze/backscatter, low
 | Dataset | Issues to inspect | How to verify on selected images |
 | --- | --- | --- |
 | UODD | Blue/green cast, compressed contrast, backscatter and object visibility | Compare neutral regions and object/background separation in representative frames. |
-| RUOD | Veiling haze, uneven lighting, low contrast and color attenuation | Inspect distant regions, shadow visibility and color-channel balance. |
 | UDD | Color cast, dim regions and visibility of small organisms/details | Inspect organism/background separation, edges and bright/dark regions. |
 
 ## 4. Selected techniques and rationale
@@ -31,7 +29,6 @@ The application provides dataset-specific starting profiles and lets the user ch
 | Dataset | Starting profile | Rationale and limitations |
 | --- | --- | --- |
 | UODD | Gray-world white balance + luminance contrast stretch | Balances mean channel levels when a cast is visible and expands a narrow luminance range. Gray-world assumes the scene average should be neutral; it can create a wrong color shift in scenes dominated by one genuine color. |
-| RUOD | Luminance percentile stretch + gamma lift | Expands the useful tonal range and brightens darker midtones without forcing channel neutrality. Global tone adjustment does not remove physical haze or backscatter. |
 | UDD | White balance + gamma lift + mild sharpening | A cautious combined treatment for color imbalance, dark midtones and slightly soft object edges. Sharpening may emphasize noise and cannot restore missing detail. |
 
 Other profiles are available in the app for cases where the image's observed problems differ from these initial assumptions. The final choice should be justified from the images, not merely from the dataset name.
@@ -51,7 +48,7 @@ The application computes before/after average luminance, luminance standard devi
 
 ## 6. Original vs. enhanced results
 
-The following UODD and UDD results come from the bundled sample pairs and the app's live image measurements. The visual notes are image-specific; metric changes are descriptive and do not by themselves establish improved perceptual quality. RUOD sample pairs have not yet been added.
+The following UODD and UDD results come from the bundled sample pairs and the app's live image measurements. The visual notes are image-specific; metric changes are descriptive and do not by themselves establish improved perceptual quality.
 
 | Dataset / image filename | Visible original problems | Profile applied | Observed improvement or regression | Metrics (before → after) |
 | --- | --- | --- | --- | --- |
@@ -63,11 +60,10 @@ The following UODD and UDD results come from the bundled sample pairs and the ap
 | UDD / 2034.jpg (sea urchin) | Green-cyan cast, dimness, and low object/background separation. | White balance + gamma lift + mild sharpening | Cast is less dominant, but the result remains hazy and shadow detail is limited. | Brightness 37→35%; contrast 12→10%; color spread 23→8%; sharpness proxy 28→32. |
 | UDD / 2030.jpg (scallop) | Strong green veil and poor visibility of small shells. | White balance + gamma lift + mild sharpening | Cast is slightly moderated, but visibility remains poor and missing detail is not recovered. | Brightness 47→43%; contrast 5→4%; color spread 37→19%; sharpness proxy 11→12. |
 | UDD / 2102.jpg (sea cucumber) | Green cast, uneven illumination, and soft small-object boundaries. | White balance + gamma lift + mild sharpening | Cast is reduced and some edges gain definition; haze and low contrast remain. | Brightness 46→42%; contrast 10→9%; color spread 31→13%; sharpness proxy 37→41. |
-| RUOD / _pending sample_ | _inspect actual image_ | _choose profile_ | _record visual result_ | _record app measurements_ |
 
 ## 7. React application screenshots
 
-Capture screenshots of the running app with a sample selected from each dataset. Include the comparison slider and technique rationale in at least one. UODD and UDD samples are bundled; RUOD samples and final submission screenshots remain pending.
+Capture screenshots of the running app with a sample selected from each dataset. Include the comparison slider and technique rationale in at least one. UODD and UDD samples are bundled.
 
 ## 8. Results and observations
 

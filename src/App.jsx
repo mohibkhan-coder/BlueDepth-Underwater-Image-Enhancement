@@ -304,7 +304,7 @@ export default function App() {
             <span className="eyebrow">01 / DATASET</span>
             <h2>Choose your dataset</h2>
           </div>
-          <span className="section-aside">Three underwater collections</span>
+          <span className="section-aside">{datasets.length} underwater collections</span>
         </div>
         <DatasetSelector datasets={datasets} onSelect={handleDatasetSelect} selectedId={datasetId} />
       </section>
